@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Error</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #screen {
+      opacity: 0;
+      text-align: center;
+      transition: opacity 0.7s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="screen">전원이 꺼지는 중...</div>
+
+  <script>
+    // 0.5초 뒤에 전원 꺼지는 화면 표시
+    setTimeout(() => {
+      document.getElementById("screen").style.opacity = 1;
+    }, 500);
+
+    // 1분 뒤 자동 복구
+    setTimeout(() => {
+      document.getElementById("screen").innerText = "장치 복구됨";
+      document.body.style.background = "#111";
+    }, 60000);
+  </script>
+</body>
+</html>
